@@ -99,6 +99,9 @@ class WindowsPathParser {
                 next = nextSlash(input, off, len);
                 if (off == next)
                     throw new InvalidPathException(input, "UNC path is missing sharename");
+                var share = input.substring(off, next);
+                if (share.endsWith(".")) // . or .. not valid here
+                    throw new InvalidPathException(input, "Invalid UNC sharename");
                 root = "\\\\" + host + "\\" + share + "\\";
                 off = next;
             } else {
