@@ -519,8 +519,6 @@ final class WinNTFileSystem extends FileSystem {
         return canonicalize0(path);
     }
 
-    public native void print(String path);
-
     private native String canonicalize0(String path)
             throws IOException;
 

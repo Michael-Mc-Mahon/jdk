@@ -60,7 +60,9 @@ public class InvalidPaths {
         shouldThrow("boo ");
         shouldThrow("boo.");
         shouldThrow("boo .");
+        shouldThrow("C:\\boo .");
         shouldThrow("foo\\boo ");
+        shouldThrow("C:\\foo\\boo ");
         shouldThrow("foo\\boo.");
         shouldThrow("foo\\boo .");
 
