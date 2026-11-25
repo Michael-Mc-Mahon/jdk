@@ -365,8 +365,10 @@ final class WinNTFileSystem extends FileSystem {
     }
 
     /**
-     * Returns true if any segment of the given path string
-     * ends with an invalid charsequence
+     * Returns true if any segment of the given path string contains a NUL char
+     * or ends with an invalid charsequence. A charsequence is invalid if it
+     * ends with ' ' or '.' An exception to the '.' rule is if the whole
+     * segment is . or .. (ie /./ or /../)
      */
     private final boolean hasInvalidChars(String pathString) {
         int lenm = pathString.length() - 1;

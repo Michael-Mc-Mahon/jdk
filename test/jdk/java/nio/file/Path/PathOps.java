@@ -317,7 +317,6 @@ public class PathOps {
     static void doWindowsTests() {
         header("Windows specific tests");
         Path cwd = Paths.get("").toAbsolutePath();
-
         // construction
         test("C:\\")
             .string("C:\\");
@@ -1545,11 +1544,19 @@ public class PathOps {
 
         test("C:\\boo.")
                 .invalid();
+        test("C:\\foo \\boo")
+                .invalid();
+        test("C:\\foo.\\boo")
+                .invalid();
+        test("C:\\foo..\\boo")
+                .invalid();
+        test("foo\\\baz \\boo")
+                .invalid();
+        test("foo\\\baz.\\boo")
+                .invalid();
         test("C:\\boo...\\bar")
                 .invalid();
         test("\\\\host\\share\\boo.")
-                .invalid();
-        test("\\\\host\\share.\\boo")
                 .invalid();
         test("\\\\host\\share\\boo\\bar.")
                 .invalid();
@@ -1569,6 +1576,10 @@ public class PathOps {
         test("\\boo\\..\\bar")
                 .string("\\boo\\..\\bar");
 
+        // space allowed in share name
+
+        test("\\\\host\\share \\boo")
+                .string("\\\\host\\share \\boo");
 
         // normalization at construction time (remove redundant and replace slashes)
         test("C:/a/b/c")
