@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2001, 2025, Oracle and/or its affiliates. All rights reserved.
+ * Copyright (c) 2001, 2026, Oracle and/or its affiliates. All rights reserved.
  * DO NOT ALTER OR REMOVE COPYRIGHT NOTICES OR THIS FILE HEADER.
  *
  * This code is free software; you can redistribute it and/or modify it
@@ -371,12 +371,18 @@ final class WinNTFileSystem extends FileSystem {
      * segment is . or .. (ie /./ or /../)
      */
     private final boolean hasInvalidChars(String pathString) {
-        int lenm = pathString.length() - 1;
-        if (lenm < 0)
+        int lenm = pathString.length();
+        if (lenm == 0)
             return false;
         char currC=0, lastC = 0, prevC = 0;
-        int segLen = 0;
-        for (int i=0; i<lenm; i++) {
+        int segLen = 0, start = 0;
+        if (lenm > 1 && pathString.charAt(1) == ':') {
+            char drive = pathString.charAt(0);
+            if (!Character.isLetter(drive))
+                return true;
+            start = 2; // skip drive
+        }
+        for (int i=start; i<lenm; i++) {
             currC = pathString.charAt(i);
             if (currC == 0)
                 return true;
@@ -388,11 +394,10 @@ final class WinNTFileSystem extends FileSystem {
             } else {
                 prevC = lastC;
                 lastC = currC;
-                segLen++;
+	        segLen++;
             }
         }
-        currC = pathString.charAt(lenm);
-        if (ParseUtil.isInvalidSeq(currC, lastC, segLen))
+        if (ParseUtil.isInvalidSeq(lastC, prevC, segLen))
             return true;
         return false;
     }
