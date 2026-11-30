@@ -65,6 +65,8 @@ public class InvalidPaths {
         shouldThrow("boo .");
         shouldThrow("C:\\boo .");
         shouldThrow("foo\\boo ");
+        shouldThrow("foo.\\boo");
+        shouldThrow("foo \\boo");
         shouldThrow("C:\\foo\\boo ");
         shouldThrow("C:\\foo\\boo\u0000");
         shouldThrow("foo\\boo.");
@@ -77,6 +79,8 @@ public class InvalidPaths {
         shouldSucceedCreate("foo\\.");
         shouldSucceedCreate("moo");
         shouldSucceedCreate("foo\\moo");
+        shouldSucceedCreate("foo\\.\\moob");
+        shouldSucceedCreate("foo\\..\\boom");
     }
 
     @AfterAll
