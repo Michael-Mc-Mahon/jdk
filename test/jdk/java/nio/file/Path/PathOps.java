@@ -1535,6 +1535,8 @@ public class PathOps {
             .invalid();
         test("foo\u0000\bar")
             .invalid();
+        test("bar\\foo\u0000")
+            .invalid();
         test("C:\\foo ")                // trailing space
              .invalid();
         test("C:\\foo \\bar")
@@ -1550,9 +1552,9 @@ public class PathOps {
                 .invalid();
         test("C:\\foo..\\boo")
                 .invalid();
-        test("foo\\\baz \\boo")
+        test("foo\\baz \\boo")
                 .invalid();
-        test("foo\\\baz.\\boo")
+        test("foo\\baz.\\boo")
                 .invalid();
         test("C:\\boo...\\bar")
                 .invalid();

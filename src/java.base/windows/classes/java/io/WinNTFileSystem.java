@@ -387,7 +387,7 @@ final class WinNTFileSystem extends FileSystem {
             if (currC == 0)
                 return true;
             if (isSlash(currC)) {
-                if (ParseUtil.isInvalidSeq(lastC, prevC, segLen))
+                if (segLen > 0 && ParseUtil.isInvalidSeq(lastC, prevC, segLen))
                     return true;
                 prevC = lastC = 0;
                 segLen = 0;
@@ -397,7 +397,7 @@ final class WinNTFileSystem extends FileSystem {
 	        segLen++;
             }
         }
-        if (ParseUtil.isInvalidSeq(lastC, prevC, segLen))
+        if (segLen > 0 && ParseUtil.isInvalidSeq(lastC, prevC, segLen))
             return true;
         return false;
     }

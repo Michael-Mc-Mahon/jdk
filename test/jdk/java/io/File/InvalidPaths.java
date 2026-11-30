@@ -25,7 +25,7 @@
  * @bug 4842706 8024695 8361587 8362429
  * @summary Test some file operations with empty path
  * @requires os.family == "windows"
- * @run junit InvalidPaths
+ * @run junit/othervm -esa InvalidPaths
  */
 
 import java.io.File;
@@ -57,17 +57,26 @@ public class InvalidPaths {
 
     @Test
     public void test() {
+        shouldThrow("a.");
+        shouldThrow("a..");
+        shouldThrow("...");
         shouldThrow("boo ");
         shouldThrow("boo.");
         shouldThrow("boo .");
         shouldThrow("C:\\boo .");
         shouldThrow("foo\\boo ");
         shouldThrow("C:\\foo\\boo ");
+        shouldThrow("C:\\foo\\boo\u0000");
         shouldThrow("foo\\boo.");
         shouldThrow("foo\\boo .");
 
-        shouldSucceed("moo");
-        shouldSucceed("foo\\moo");
+        shouldSucceedRead("C:");
+        shouldSucceedRead("C:\\.");
+        shouldSucceedRead("C:\\..");
+
+        shouldSucceedCreate("foo\\.");
+        shouldSucceedCreate("moo");
+        shouldSucceedCreate("foo\\moo");
     }
 
     @AfterAll
@@ -88,14 +97,23 @@ public class InvalidPaths {
             f.createNewFile();
         }, "Foo bar");
         assertTrue(e.getMessage().contains("Invalid file path"));
+       System.out.printf("shouldThrow: %s OK\n", path);
     }
 
-    public void shouldSucceed(String path) {
+    public void shouldSucceedCreate(String path) {
         try {
             File f = new File(path);
             f.createNewFile();
+           System.out.printf("shouldSucceedCreate: %s OK\n", path);
         } catch (IOException e) {
             fail(path, e);
         }
+    }
+
+    public void shouldSucceedRead(String path) {
+        File f = new File(path);
+       if (f.lastModified() == 0L)
+            fail(path, null);
+        System.out.printf("shouldSucceedRead: %s OK\n", path);
     }
 }
