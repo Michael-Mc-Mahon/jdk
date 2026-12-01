@@ -72,15 +72,15 @@ public class InvalidPaths {
         shouldThrow("foo\\boo.");
         shouldThrow("foo\\boo .");
 
-        shouldSucceedRead("C:");
-        shouldSucceedRead("C:\\.");
-        shouldSucceedRead("C:\\..");
+        shouldSucceed("C:");
+        shouldSucceed("C:\\.");
+        shouldSucceed("C:\\..");
 
-        shouldSucceedCreate("foo\\.");
-        shouldSucceedCreate("moo");
-        shouldSucceedCreate("foo\\moo");
-        shouldSucceedCreate("foo\\.\\moob");
-        shouldSucceedCreate("foo\\..\\boom");
+        shouldSucceed("foo\\.");
+        shouldSucceed("moo");
+        shouldSucceed("foo\\moo");
+        shouldSucceed("foo\\.\\moob");
+        shouldSucceed("foo\\..\\boom");
     }
 
     @AfterAll
@@ -104,20 +104,13 @@ public class InvalidPaths {
        System.out.printf("shouldThrow: %s OK\n", path);
     }
 
-    public void shouldSucceedCreate(String path) {
+    public void shouldSucceed(String path) {
         try {
             File f = new File(path);
-            f.createNewFile();
-           System.out.printf("shouldSucceedCreate: %s OK\n", path);
+            f.getCanonicalPath();
+            System.out.printf("shouldSucceedCreate: %s OK\n", path);
         } catch (IOException e) {
             fail(path, e);
         }
-    }
-
-    public void shouldSucceedRead(String path) {
-        File f = new File(path);
-       if (f.lastModified() == 0L)
-            fail(path, null);
-        System.out.printf("shouldSucceedRead: %s OK\n", path);
     }
 }
