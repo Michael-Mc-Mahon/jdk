@@ -1552,6 +1552,14 @@ public class PathOps {
                 .invalid();
         test("C:\\foo..\\boo")
                 .invalid();
+        test("C:\\foo\\boo .")
+                .invalid();
+        test("C:\\foo\\boo..")
+                .invalid();
+        test("foo\\boo ")
+                .invalid();
+        test("C:\\foo\\boo\\...")
+                .invalid();
         test("foo\\baz \\boo")
                 .invalid();
         test("foo\\baz.\\boo")
