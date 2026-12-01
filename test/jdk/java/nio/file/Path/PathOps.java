@@ -1576,6 +1576,8 @@ public class PathOps {
                 .invalid();
         test("boo.")
                 .invalid();
+        test("boo..")
+                .invalid();
         test("\\boo\\...\\bar")
                 .invalid();
 

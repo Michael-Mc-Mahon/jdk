@@ -71,10 +71,17 @@ public class InvalidPaths {
         shouldThrow("C:\\foo\\boo\u0000");
         shouldThrow("foo\\boo.");
         shouldThrow("foo\\boo .");
+        shouldThrow("\\\\host\\share.\\blah");
+        // Following two allowed by j.n.file.Path
+        // but have always been disallowed by File
+        shouldThrow("\\\\host.\\share\\blah");
+        shouldThrow("\\\\host \\share\\blah");
 
         shouldSucceed("C:");
         shouldSucceed("C:\\.");
         shouldSucceed("C:\\..");
+
+        shouldSucceed("\\\\host\\sh are\\blah");
 
         shouldSucceed("foo\\.");
         shouldSucceed("moo");
