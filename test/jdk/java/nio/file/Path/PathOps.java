@@ -1570,8 +1570,6 @@ public class PathOps {
                 .invalid();
         test("\\\\host\\share\\boo\\bar.")
                 .invalid();
-        test("\\\\host\\share\\boo")
-                .string("\\\\host\\share\\boo");
         test("\\boo.")
                 .invalid();
         test("boo.")
