@@ -23,14 +23,14 @@
 
 /* @test
  * @bug 4313887 6838333 6925932 7006126 7029979 8037945 8072495 8140449
- *      8254876 8262742 8298478
+ *      8254876 8262742 8298478 8389808
  * @summary Unit test for java.nio.file.Path path operations
  * @library .. /test/lib
  * @build jdk.test.lib.Platform
  * @run main PathOps
  */
 
-import java.io.*;
+import java.io.File;
 import java.nio.file.FileSystems;
 import java.nio.file.InvalidPathException;
 import java.nio.file.Path;

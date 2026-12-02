@@ -22,8 +22,8 @@
  */
 
 /* @test
- * @bug 4842706 8024695 8361587 8362429
- * @summary Test some file operations with empty path
+ * @bug 8389808
+ * @summary Improve path handling
  * @requires os.family == "windows"
  * @run junit/othervm -esa InvalidPaths
  */
