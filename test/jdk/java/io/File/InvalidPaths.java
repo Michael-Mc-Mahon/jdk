@@ -78,6 +78,7 @@ public class InvalidPaths {
         shouldThrow("\\\\host \\share\\blah");
 
         shouldSucceed("C:");
+        shouldSucceed("C:boo");
         shouldSucceed("C:\\.");
         shouldSucceed("C:\\..");
 
