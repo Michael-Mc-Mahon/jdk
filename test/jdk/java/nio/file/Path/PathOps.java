@@ -167,7 +167,7 @@ public class PathOps {
         this.path = path.toAbsolutePath();
         return this;
     }
-    
+
     PathOps absolute() {
         out.println("check path is absolute");
         checkPath();
