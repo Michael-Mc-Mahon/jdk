@@ -167,16 +167,7 @@ public class PathOps {
         this.path = path.toAbsolutePath();
         return this;
     }
-
-    PathOps makeRealPath() {
-        try {
-            this.path = path.toRealPath();
-        } catch (IOException e) {
-            throw new UncheckedIOException(e);
-        }
-        return this;
-    }
-
+    
     PathOps absolute() {
         out.println("check path is absolute");
         checkPath();
