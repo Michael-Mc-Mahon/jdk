@@ -394,7 +394,7 @@ final class WinNTFileSystem extends FileSystem {
             } else {
                 prevC = lastC;
                 lastC = currC;
-	        segLen++;
+                segLen++;
             }
         }
         if (segLen > 0 && ParseUtil.isInvalidSeq(lastC, prevC, segLen))
